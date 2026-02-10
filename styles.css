@@ -1,0 +1,1200 @@
+/* ============================================
+   ROOT & VARIABLES
+   ============================================ */
+:root {
+    --primary-blue: #1976D2;
+    --dark-blue: #001F3F;
+    --light-gray: #F5F5F5;
+    --text-dark: #212121;
+    --text-medium: #666666;
+    --border-gray: #E0E0E0;
+    --hover-blue: #1565C0;
+    --error-red: #D32F2F;
+    --success-green: #388E3C;
+    --light-blue: #E3F2FD;
+    --white: #FFFFFF;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--white);
+}
+
+a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--hover-blue);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+h4 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.small-text {
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 32px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 20px; }
+}
+
+/* ============================================
+   HEADER/NAVIGATION
+   ============================================ */
+header {
+    background: var(--dark-blue);
+    color: var(--white);
+    height: 70px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bg-dark-blue {
+    background: var(--dark-blue) !important;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white) !important;
+}
+
+.nav-link {
+    color: var(--white) !important;
+    padding: 0 20px !important;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary-blue) !important;
+}
+
+.search-icon {
+    font-size: 18px;
+}
+
+.btn-outline-light {
+    border: 2px solid var(--white);
+    color: var(--white);
+    padding: 8px 24px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--dark-blue);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+    position: relative;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* margin-top: 70px; */
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--white);
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 14px 32px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.cta-button:hover {
+    background: var(--hover-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 700px;
+        /* margin-top: 70px; */
+    }
+    
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section-title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: var(--text-medium);
+    margin-bottom: 40px;
+}
+
+.view-all-link {
+    display: inline-block;
+    color: var(--primary-blue);
+    font-weight: 600;
+    margin-top: 15px;
+    transition: color 0.3s;
+}
+
+.view-all-link:hover {
+    color: var(--hover-blue);
+}
+
+/* ============================================
+   STAY INFORMED SECTION
+   ============================================ */
+.stay-informed {
+    padding: 80px 15px;
+    background: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   CARD STYLES
+   ============================================ */
+.info-card {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-placeholder,
+.firm-card-img-placeholder {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.firm-card-img-placeholder {
+    height: 300px;
+}
+
+.card-img-placeholder svg,
+.firm-card-img-placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-category {
+    font-size: 14px;
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.card-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.card-link:hover {
+    color: var(--hover-blue);
+    text-decoration: underline;
+}
+
+/* ============================================
+   WHAT WE DO SECTION
+   ============================================ */
+.what-we-do {
+    background: var(--light-gray);
+    padding: 80px 15px;
+}
+
+.what-we-do h2 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.what-we-do .lead {
+    font-size: 20px;
+    color: var(--text-medium);
+    margin-bottom: 30px;
+}
+
+.what-we-do p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    border: none;
+    padding: 12px 32px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: var(--hover-blue);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   OUR THINKING SECTION
+   ============================================ */
+.our-thinking {
+    padding: 80px 15px;
+    background: var(--white);
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+/* ============================================
+   CAREERS SECTION
+   ============================================ */
+.careers-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 100px 15px;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.careers-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.careers-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 31, 63, 0.85);
+    z-index: 1;
+}
+
+.careers-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.careers-content h2 {
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.careers-content .lead {
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 15px;
+}
+
+.careers-content .description {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 50px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin: 50px 0;
+}
+
+.stat-item {
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.stat-description {
+    font-size: 16px;
+    color: var(--white);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .stat-number {
+        font-size: 42px;
+    }
+}
+
+/* ============================================
+   OUR FIRM SECTION
+   ============================================ */
+.our-firm {
+    padding: 80px 15px;
+    background: var(--white);
+}
+
+.firm-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.firm-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.firm-card-content {
+    padding: 30px;
+}
+
+.firm-card-content h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.firm-card-content p {
+    font-size: 16px;
+    color: var(--text-medium);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   NEWSLETTER SECTION
+   ============================================ */
+.newsletter {
+    background: var(--light-blue);
+    padding: 60px 15px;
+}
+
+.newsletter h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.newsletter p {
+    font-size: 18px;
+    color: var(--text-medium);
+    margin-bottom: 25px;
+}
+
+/* ============================================
+   FOOTER SECTION
+   ============================================ */
+footer {
+    background: var(--dark-blue);
+    color: var(--white);
+    padding: 60px 15px 30px;
+}
+
+.footer-column h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--primary-blue);
+}
+
+.social-icons {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    margin: 0 10px;
+    background: var(--white);
+    color: var(--dark-blue);
+    border-radius: 50%;
+    line-height: 40px;
+    text-align: center;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.social-icon:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    color: #999999;
+}
+
+/* ============================================
+   LOGIN PAGE STYLES
+   ============================================ */
+.login-page {
+    background: var(--white);
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Side - Branding */
+.login-branding {
+    position: relative;
+    width: 50%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.branding-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.branding-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 31, 63, 0.85), rgba(13, 71, 161, 0.75));
+    z-index: 1;
+}
+
+.branding-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+    color: var(--white);
+}
+
+.brand-logo {
+    font-size: 80px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--primary-blue);
+}
+
+.branding-content h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+.branding-content .tagline {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+/* Right Side - Form */
+.login-form-section {
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+}
+
+.mobile-logo {
+    display: none;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    font-size: 16px;
+    color: var(--text-medium);
+    font-weight: 400;
+}
+
+/* ============================================
+   FORM CONTROLS
+   ============================================ */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    height: 48px;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid #CCCCCC;
+    border-radius: 4px;
+    background: var(--light-gray);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+.form-control::placeholder {
+    color: #999999;
+    font-weight: 400;
+}
+
+.form-control.error {
+    border-color: var(--error-red);
+    background: #FFEBEE;
+}
+
+.error-message {
+    display: none;
+    font-size: 13px;
+    color: var(--error-red);
+    margin-top: 6px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ============================================
+   PASSWORD FIELD
+   ============================================ */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--text-medium);
+    transition: color 0.3s;
+    font-size: 18px;
+}
+
+.toggle-password:hover {
+    color: var(--primary-blue);
+}
+
+.toggle-password:focus {
+    outline: 2px solid var(--primary-blue);
+    border-radius: 4px;
+}
+
+/* ============================================
+   FORM OPTIONS
+   ============================================ */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--primary-blue);
+}
+
+.remember-me label {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dark);
+    cursor: pointer;
+    margin: 0;
+}
+
+.forgot-password {
+    font-size: 14px;
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: var(--hover-blue);
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* ============================================
+   LOGIN BUTTON
+   ============================================ */
+.btn-login {
+    width: 100%;
+    height: 50px;
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 24px;
+}
+
+.btn-login:hover {
+    background: var(--hover-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(25, 118, 210, 0.2);
+}
+
+.btn-login:focus {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.btn-login.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.btn-login.loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spinner 0.6s linear infinite;
+}
+
+@keyframes spinner {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   ALTERNATIVE LOGIN
+   ============================================ */
+.alternative-login {
+    margin: 32px 0;
+}
+
+.divider {
+    position: relative;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-gray);
+}
+
+.divider span {
+    position: relative;
+    display: inline-block;
+    padding: 0 16px;
+    background: var(--white);
+    font-size: 14px;
+    color: var(--text-medium);
+    font-weight: 400;
+}
+
+.social-login-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    background: var(--white);
+    border: 1px solid #CCCCCC;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-social:hover {
+    background: var(--light-gray);
+    border-color: #999999;
+}
+
+@media (max-width: 480px) {
+    .social-login-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   SIGNUP LINK
+   ============================================ */
+.signup-link {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-top: 24px;
+}
+
+.signup-link a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.signup-link a:hover {
+    color: var(--hover-blue);
+    text-decoration: underline;
+}
+
+/* ============================================
+   FORM FOOTER
+   ============================================ */
+.form-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-gray);
+}
+
+.form-footer a {
+    font-size: 13px;
+    color: var(--text-medium);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.form-footer a:hover {
+    color: var(--primary-blue);
+}
+
+.form-footer .separator {
+    color: #CCCCCC;
+    margin: 0 12px;
+}
+
+@media (max-width: 480px) {
+    .form-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .form-footer .separator {
+        display: none;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-blue);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 10000;
+}
+
+.skip-to-main:focus {
+    top: 0;
+}
+
+input:focus,
+button:focus,
+a:focus {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media (max-width: 991px) {
+    .login-branding {
+        height: 300px;
+        width: 100%;
+        display: none;
+    }
+    
+    .login-form-section {
+        width: 100%;
+        min-height: calc(100vh - 300px);
+    }
+    
+    .mobile-logo {
+        display: block;
+    }
+    
+    .branding-content h1 {
+        font-size: 32px;
+    }
+    
+    .brand-logo {
+        width: 140px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+@media (max-width: 767px) {
+    .login-branding {
+        display: none;
+    }
+    
+    .login-form-section {
+        min-height: 100vh;
+        padding: 20px;
+        width: 100%;
+    }
+    
+    .login-form-container {
+        padding: 20px;
+        max-width: 100%;
+    }
+    
+    .form-header {
+        margin-bottom: 30px;
+    }
+    
+    .login-title {
+        font-size: 24px;
+    }
+    
+    .form-control {
+        height: 44px;
+        font-size: 16px;
+    }
+    
+    .btn-login {
+        height: 44px;
+        font-size: 14px;
+    }
+    
+    .stay-informed,
+    .what-we-do,
+    .our-thinking,
+    .our-firm,
+    .newsletter {
+        padding: 40px 15px;
+    }
+    
+    .container {
+        padding: 0 15px;
+    }
+    
+    footer {
+        padding: 40px 15px 20px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE
+   ============================================ */
+@media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 18px; }
+    
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    
+    .hero-content p {
+        font-size: 14px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .section-subtitle {
+        font-size: 16px;
+    }
+    
+    .card-body {
+        padding: 16px;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+    }
+    
+    .social-icons {
+        margin: 20px 0;
+    }
+    
+    .social-icon {
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+        margin: 0 8px;
+        font-size: 10px;
+    }
+}
